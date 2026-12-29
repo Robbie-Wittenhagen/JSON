@@ -387,20 +387,10 @@ function JSON:decode(text, etc, options)
 		self:onDecodeError(error_message, text, nil, options.etc);
 		return nil, error_message;
 	end;
+	if options.bracketsOff then
+		text = text:match("^%s*%[(.*)%]%s*$") or text;
+	end;
 	if options.decodeNumbersAsObjects == nil then
-		function removeBrackets(str)
-			local result = string.gsub(str, "%[", "");
-			result = string.gsub(result, "%]", "");
-			return result;
-		end;
-		tr, errText = pcall(function()
-			text = removeBrackets(text);
-		end);
-		if t then
-		end;
-		if errText then
-			return print("Error");
-		end;
 		options.decodeNumbersAsObjects = self.decodeNumbersAsObjects;
 	end;
 	if options.decodeIntegerStringificationLength == nil then
